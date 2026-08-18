@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: radial-gradient(
+          circle at 30% 20%,
+          #e9e2d2 0%,
+          #dcd3bc 100%
+        );
+      }
+      .mono {
+        font-family: "DM Mono", monospace;
+      }
+      .calc-body {
+        background: linear-gradient(160deg, #f3eee1 0%, #e4dbc5 100%);
+        border-radius: 32px;
+        box-shadow:
+          0 40px 80px -20px rgba(60, 50, 30, 0.35),
+          inset 0 2px 0 rgba(255, 255, 255, 0.6);
+        padding: 22px;
+      }
+      .screen {
+        background: #20241f;
+        border-radius: 18px;
+        box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.5);
+      }
+      .key {
+        border-radius: 16px;
+        font-weight: 600;
+        font-size: 18px;
+        transition:
+          transform 0.08s ease,
+          box-shadow 0.08s ease;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+      }
+      .key:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+      }
+      .key-num {
+        background: #ffffff;
+        color: #2e2a22;
+      }
+      .key-func {
+        background: #dcd3bc;
+        color: #5c5340;
+      }
+      .key-op {
+        background: #f2994a;
+        color: #ffffff;
+        box-shadow: 0 4px 0 rgba(180, 100, 30, 0.5);
+      }
+      .key-eq {
+        background: #20241f;
+        color: #8fffb0;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-6">
+    <div class="calc-body w-full max-w-[320px]">
+      <div class="screen px-5 pt-5 pb-4 mb-5">
+        <p
+          id="history"
+          class="mono text-right text-[#5C6F5E] text-sm h-5 opacity-70"
+        ></p>
+        <p
+          id="result"
+          class="mono text-right text-[#8FFFB0] text-4xl font-medium mt-1 tracking-wide truncate"
+        >
+          0
+        </p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3">
+        <button class="key key-func py-4" data-action="clear">AC</button>
+        <button class="key key-func py-4" data-action="sign">±</button>
+        <button class="key key-func py-4" data-action="percent">%</button>
+        <button
+          class="key key-op py-4"
+          data-action="operator"
+          data-operator="÷"
+        >
+          ÷
+        </button>
+
+        <button class="key key-num py-4" data-num="7">7</button>
+        <button class="key key-num py-4" data-num="8">8</button>
+        <button class="key key-num py-4" data-num="9">9</button>
+        <button
+          class="key key-op py-4"
+          data-action="operator"
+          data-operator="×"
+        >
+          ×
+        </button>
+
+        <button class="key key-num py-4" data-num="4">4</button>
+        <button class="key key-num py-4" data-num="5">5</button>
+        <button class="key key-num py-4" data-num="6">6</button>
+        <button
+          class="key key-op py-4"
+          data-action="operator"
+          data-operator="−"
+        >
+          −
+        </button>
+
+        <button class="key key-num py-4" data-num="1">1</button>
+        <button class="key key-num py-4" data-num="2">2</button>
+        <button class="key key-num py-4" data-num="3">3</button>
+        <button
+          class="key key-op py-4"
+          data-action="operator"
+          data-operator="+"
+        >
+          +
+        </button>
+
+        <button class="key key-num py-4" data-num="0">0</button>
+        <button class="key key-num py-4" data-num=".">.</button>
+        <button class="key key-func py-4" data-action="delete">⌫</button>
+        <button class="key key-eq py-4" data-action="equals">=</button>
+      </div>
+    </div>
+
+    <script src="scripts/script.js"></script>
+  </body>
+</html>
